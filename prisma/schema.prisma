@@ -1,0 +1,68 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Farmer {
+  id                   String              @id @default(uuid())
+  phoneNumber          String              @unique
+  preferredLanguage    String              @default("en")
+  creditScore          Int                 @default(0)
+  sustainabilityScore  Int                 @default(0)
+  createdAt            DateTime            @default(now())
+  updatedAt            DateTime            @updatedAt
+
+  farms                Farm[]
+  climatePractices     ClimatePractice[]
+  lessonCompletions    LessonCompletion[]
+}
+
+model Farm {
+  id               String   @id @default(uuid())
+  farmerId         String
+  latitude         Float?
+  longitude        Float?
+  sizeHectares     Float?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  farmer           Farmer   @relation(fields: [farmerId], references: [id], onDelete: Cascade)
+}
+
+model ClimatePractice {
+  id               String   @id @default(uuid())
+  farmerId         String
+  practiceType     String
+  reportedDate     DateTime @default(now())
+  proofImageUrl    String?
+  verified         Boolean  @default(false)
+  createdAt        DateTime @default(now())
+
+  farmer           Farmer   @relation(fields: [farmerId], references: [id], onDelete: Cascade)
+}
+
+model EducationModule {
+  id               String   @id @default(uuid())
+  title            String
+  topic            String
+  points           Int      @default(10)
+  createdAt        DateTime @default(now())
+
+  lessonCompletions LessonCompletion[]
+}
+
+model LessonCompletion {
+  id               String   @id @default(uuid())
+  farmerId         String
+  moduleId         String
+  completedAt      DateTime @default(now())
+
+  farmer           Farmer           @relation(fields: [farmerId], references: [id], onDelete: Cascade)
+  module           EducationModule  @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+}

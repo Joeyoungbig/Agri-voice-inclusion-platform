@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🌱 AgriVoice - Digital Financial Inclusion Platform
 
-## Getting Started
+**AgriVoice** is a **voice-first**, multilingual, and highly accessible MVP web application designed specifically to promote financial inclusion and climate-smart agriculture for rural farmers across Africa. 
 
-First, run the development server:
+By prioritizing extremely intuitive voice navigation, vibrant visual iconography, and culturally adaptive layouts, AgriVoice successfully breaches the literacy barrier—enabling farmers to effortlessly record their daily agricultural practices, complete financial literacy modules, and calculate an inclusive credit score to unlock access to microloans.
 
+## 🚀 Core Features
+
+*   🎤 **Voice-First Navigation:** Built-in Speech-to-Text and natural Text-to-Speech (STT/TTS) utilizing native Web Speech API. Handles English (US/NG), Hausa, Igbo, Yoruba, and French seamlessly.
+*   📚 **Interactive Financial Literacy (Learn):** Immersive, gamified storytelling micro-modules focusing on savings, budgeting, and climate-smart agriculture.
+*   🌱 **Climate-Smart Tracker (Record):** A highly visual dashboard for farmers to record water conservation, organic fertilizer usage, and tree planting with proof tags.
+*   📊 **Financial Inclusion Credit Engine (Score):** A fully functional Next.js + Prisma backend calculating an "AgriScore" (0-100) dynamically reacting to education completion, sustainability tracking, and activity consistency.
+*   💼 **Lender / NGO Dashboard:** An insightful desktop interface aggregating rural farmer analytics and highlighting loan-readiness.
+
+## 🛠️ Tech Stack & Architecture
+
+*   **Framework**: Next.js (App Router)
+*   **Styling**: Tailwind CSS v4, Framer Motion (Micro-animations)
+*   **Backend & DB**: Next.js Serverless Routes, PostgreSQL via Prisma ORM
+*   **Cloud Context**: Designed for PWA deployment with offline caching support
+
+## 💻 Running Locally
+
+1. Install all dependencies:
+```bash
+npm install
+```
+2. Initialize the Prisma database client:
+```bash
+npx prisma generate
+```
+3. Start the Next.js development server:
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Open [http://localhost:3000](http://localhost:3000) to view the localized farmer hub!
